@@ -10,8 +10,8 @@ type ErrorProps = {
 export default function Error({ error, reset }: ErrorProps) {
 
   return (
-    <div className="flex min-h-[calc(100dvh-5rem)] flex-col items-center justify-center bg-[#fbfbfd] px-6 dark:bg-black">
-      <main className="mx-auto w-full max-w-[32rem] text-center">
+    <div className="min-h-[calc(100dvh-5rem)] bg-[#fbfbfd] px-6 dark:bg-black">
+      <main className="mx-auto w-full  min-h-[calc(100dvh-5rem)] flex flex-col items-center justify-center">
         <h1 className="text-[1.5rem] font-semibold leading-[1.1] tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-3xl">
           Something went wrong
         </h1>
