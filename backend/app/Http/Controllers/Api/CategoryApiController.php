@@ -8,6 +8,7 @@ use App\Http\Services\ApiResponse;
 use App\Models\Category;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 
 class CategoryApiController extends Controller
 {
@@ -18,12 +19,12 @@ class CategoryApiController extends Controller
     {
 
         $payload = Cache::remember(
-            "api:category:{$category->slug}",
+            "api:category:v3:{$category->slug}",
             now()->addSeconds(30),
             function () use ($category) {
                 $category->loadMissing(
                     $category->parent_id === null
-                        ? ['children.parent', 'children', 'images']
+                        ? ['children', 'images']
                         : ['parent', 'images']
                 );
 

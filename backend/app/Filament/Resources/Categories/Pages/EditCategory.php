@@ -19,7 +19,7 @@ class EditCategory extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            static::backAction(static::$resource, 'index'),
+            static::backAction($this->previousUrl ?? CategoryResource::getUrl('index')),
             ViewAction::make(),
             DeleteAction::make(),
             ForceDeleteAction::make(),

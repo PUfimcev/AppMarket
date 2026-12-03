@@ -8,6 +8,7 @@ use App\Http\Services\ApiResponse;
 use App\Models\Category;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 
 class CategoriesApiController extends Controller
 {
@@ -17,8 +18,8 @@ class CategoriesApiController extends Controller
     public function __invoke(): JsonResponse
     {
         $payload = Cache::remember(
-            'api:categories',
-            now()->addSeconds(10),
+            'api:categories:v3',
+            now()->addSeconds(30),
             function () {
                 $categories = Category::with('children')
                     ->whereNull('parent_id')
