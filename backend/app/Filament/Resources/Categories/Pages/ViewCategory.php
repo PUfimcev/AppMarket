@@ -6,6 +6,7 @@ use App\Filament\Resources\Categories\CategoryResource;
 use App\Filament\Service\CustomActions;
 use Filament\Actions\EditAction;
 use Filament\Resources\Pages\ViewRecord;
+use Livewire\Attributes\Locked;
 
 class ViewCategory extends ViewRecord
 {
@@ -13,10 +14,19 @@ class ViewCategory extends ViewRecord
 
     protected static string $resource = CategoryResource::class;
 
+    #[Locked]
+    public ?string $previousUrl = null;
+
+    public function mount(int | string $record): void
+    {
+        $this->previousUrl = url()->previous();
+        parent::mount($record);
+    }
+
     protected function getHeaderActions(): array
     {
         return [
-            static::backAction(static::$resource, 'index'),
+            static::backAction($this->previousUrl ?? CategoryResource::getUrl('index')),
             EditAction::make(),
         ];
     }

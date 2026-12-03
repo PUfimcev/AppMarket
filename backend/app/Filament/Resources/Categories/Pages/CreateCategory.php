@@ -19,7 +19,7 @@ class CreateCategory extends CreateRecord
     protected function getHeaderActions(): array
     {
         return [
-            static::backAction(static::$resource, 'index'),
+            static::backAction($this->previousUrl ?? CategoryResource::getUrl('index')),
         ];
     }
 }

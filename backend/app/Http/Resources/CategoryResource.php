@@ -4,6 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
 
 class CategoryResource extends JsonResource
 {
@@ -20,7 +21,9 @@ class CategoryResource extends JsonResource
                 'name' => $this->name,
                 'description' => $this->description,
                 'new_text' => $this->new_text,
-                'icon_url' => $this->icon_url,
+                'icon_url' => filled($this->icon_url)
+                    ? Storage::disk('s3')->temporaryUrl($this->icon_url, now()->addDay())
+                    : null,
                 'images' => $this->when(
                     $this->relationLoaded('images') && $this->images->isNotEmpty(),
                     fn () => ImageResource::collection($this->images),
