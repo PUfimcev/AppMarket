@@ -20,9 +20,6 @@
   --globalnav-flyout-bg: #f5f5f7;
   --globalnav-backdrop-filter: saturate(180%) blur(20px);
   --globalnav-curtain: rgba(232, 232, 237, 0.4);
-  --duration-exit: 150ms;
-  --duration-enter: 210ms;
-  --duration-move: 400ms;
   --viewport-max-width: 1260px;
   --viewport-inline-padding: calc(
     (100vw - min(87.5vw, var(--viewport-max-width, 1260px))) / 2
@@ -166,58 +163,16 @@ main {
   animation: none;
 }
 
+/* Page transition: only .nav-forward is used (transitionTypes on Link) */
 ::view-transition-old(.nav-forward) {
-  --slide-offset: -60px;
-  animation:
-    150ms ease-in both fade reverse,
-    400ms ease-in-out both slide reverse;
+  animation: 150ms ease-in both vt-fade reverse;
 }
 
 ::view-transition-new(.nav-forward) {
-  --slide-offset: 60px;
-  animation:
-    210ms ease-out 150ms both fade,
-    400ms ease-in-out both slide;
+  animation: 210ms ease-out 150ms both vt-fade;
 }
 
-::view-transition-old(.nav-back) {
-  --slide-offset: 60px;
-  animation:
-    150ms ease-in both fade reverse,
-    400ms ease-in-out both slide reverse;
-}
-
-::view-transition-new(.nav-back) {
-  --slide-offset: -60px;
-  animation:
-    210ms ease-out 150ms both fade,
-    400ms ease-in-out both slide;
-}
-
-::view-transition-old(.slide-down) {
-  animation:
-    var(--duration-exit) ease-out both fade reverse,
-    var(--duration-exit) ease-out both slide-y reverse;
-}
-::view-transition-new(.slide-up) {
-  animation:
-    var(--duration-enter) ease-in var(--duration-exit) both fade,
-    var(--duration-move) ease-in both slide-y;
-}
-
-::view-transition-group(.morph) {
-  animation-duration: 400ms;
-}
-::view-transition-image-pair(.morph) {
-  animation-name: via-blur;
-}
-@keyframes via-blur {
-  30% {
-    filter: blur(3px);
-  }
-}
-
-@keyframes fade {
+@keyframes vt-fade {
   from {
     filter: blur(3px);
     opacity: 0;
@@ -227,15 +182,6 @@ main {
     opacity: 1;
   }
 }
-@keyframes slide-y {
-  from {
-    transform: translateY(10px);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
 @keyframes shimmer {
   from {
     transform: translateX(-100%);
@@ -268,5 +214,11 @@ main {
 
   .globalnav-item:is(:hover, :focus-within) .animate-globalnav-flyout-link-in {
     animation: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
