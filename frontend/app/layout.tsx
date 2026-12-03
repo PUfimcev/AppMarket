@@ -9,14 +9,18 @@ const inter = Inter({
   variable: '--font-inter',
 })
 
-export const metadata: Metadata = {
-  title: 'Home | AppMarket',
-  description: 'AppMarket is the main page Home',
-}
+/** Origin for category icons (presigned R2 URLs). Preconnect shaves TLS setup before first image. */
+const mediaOrigin =
+  process.env.NEXT_PUBLIC_MEDIA_ORIGIN ??
+  'https://ea241bee271e69dc0b269bdd60533377.r2.cloudflarestorage.com'
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={inter.variable}>
+      <head>
+        <link rel="dns-prefetch" href={mediaOrigin} />
+        <link rel="preconnect" href={mediaOrigin} crossOrigin="anonymous" />
+      </head>
       <body className="flex min-h-dvh flex-col bg-background font-sans text-foreground antialiased">
         <Header/>
         <PageTransition>
