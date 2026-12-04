@@ -1,4 +1,3 @@
-import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import Header from '@/componets/Header'
@@ -10,16 +9,19 @@ const inter = Inter({
 })
 
 /** Origin for category icons (presigned R2 URLs). Preconnect shaves TLS setup before first image. */
-const mediaOrigin =
-  process.env.NEXT_PUBLIC_MEDIA_ORIGIN ??
-  'https://ea241bee271e69dc0b269bdd60533377.r2.cloudflarestorage.com'
+const mediaHostname = process.env.NEXT_IMAGE_HOSTNAME?.trim()
+const mediaOrigin = mediaHostname ? `https://${mediaHostname}` : null
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={inter.variable}>
       <head>
-        <link rel="dns-prefetch" href={mediaOrigin} />
-        <link rel="preconnect" href={mediaOrigin} crossOrigin="anonymous" />
+        {mediaOrigin && (
+          <>
+            <link rel="dns-prefetch" href={mediaOrigin} />
+            <link rel="preconnect" href={mediaOrigin} crossOrigin="anonymous" />
+          </>
+        )}
       </head>
       <body className="flex min-h-dvh flex-col bg-background font-sans text-foreground antialiased">
         <Header/>

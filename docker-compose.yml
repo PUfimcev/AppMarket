@@ -23,6 +23,8 @@ services:
     restart: unless-stopped
     env_file:
       - frontend/.env.local
+    environment:
+      API_URL: http://nginx/api
     healthcheck:
       test: [ "CMD-SHELL", "wget -qO- http://127.0.0.1:3000/ || exit 1" ]
       interval: 10s

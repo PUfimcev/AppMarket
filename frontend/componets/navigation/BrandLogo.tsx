@@ -7,6 +7,7 @@ export default function BrandLogo(){
     href="/"
     className="inline-flex h-(--r-globalnav-height) shrink-0 items-center px-3 mr-3"
     aria-label="Home"
+    transitionTypes={['nav-forward']}
   >
     <Image
       className="h-[15px] w-[15px] dark:invert"

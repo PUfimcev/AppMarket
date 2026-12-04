@@ -163,22 +163,22 @@ main {
   animation: none;
 }
 
-/* Page transition: only .nav-forward is used (transitionTypes on Link) */
-::view-transition-old(.nav-forward) {
-  animation: 150ms ease-in both vt-fade reverse;
+/* Page transition: short opacity crossfade (transitionTypes nav-forward on Link) */
+::view-transition-old(.nav-forward),
+::view-transition-old(root) {
+  animation: 120ms ease-in both vt-crossfade reverse;
 }
 
-::view-transition-new(.nav-forward) {
-  animation: 210ms ease-out 150ms both vt-fade;
+::view-transition-new(.nav-forward),
+::view-transition-new(root) {
+  animation: 120ms ease-out both vt-crossfade;
 }
 
-@keyframes vt-fade {
+@keyframes vt-crossfade {
   from {
-    filter: blur(3px);
     opacity: 0;
   }
   to {
-    filter: blur(0);
     opacity: 1;
   }
 }
