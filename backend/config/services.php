@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'next_revalidate' => [
+        'key' => env('NEXT_REVALIDATE_API_KEY'),
+        'path' => env('NEXT_API_PATH'),
+        'timeout' => (int) 5,
+    ]
+
 ];

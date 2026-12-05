@@ -26,7 +26,8 @@ class CategoryForm
                     ->preload()
                     ->nullable() ,
                 TextInput::make('slug')
-                    ->required(),
+                    ->required()
+                    ->unique(),
                 TextInput::make('name')
                     ->required(),
                 Textarea::make('description')

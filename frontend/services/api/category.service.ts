@@ -1,4 +1,4 @@
-import { cacheLife } from 'next/cache'
+import { cacheLife, cacheTag } from 'next/cache'
 
 type Image = {
   path: string | null
@@ -37,23 +37,42 @@ type CategoryApiResponse = {
   message: string
   data: Category
 }
+
+function resolveApiBase(): string {
+  const fromEnv = process.env.API_URL?.replace(/\/$/, '')
+  if (fromEnv) {
+    return fromEnv
+  }
+  if (process.env.NEXT_PUBLIC_API_URL === '/api') {
+    return 'http://nginx/api'
+  }
+  return 'http://localhost/api'
+}
+
 export async function getCategories(): Promise<Category[]> {
   'use cache'
 
-  cacheLife({ revalidate: 10, stale: 10, expire: 300 })
+  cacheLife({ revalidate: 60, stale: 10 })
+  cacheTag('categories')
 
-  const response = await fetch(`${process.env.API_URL}/categories`, {
-    next: { revalidate: 10 },
+
+  const apiBase = resolveApiBase()
+  const response = await fetch(`${apiBase}/categories`, {
+    cache: 'no-store',
   })
 
   if (!response.ok) {
-    return []
+    throw new Error(
+      `Categories API failed: ${response.status} ${response.statusText} (${apiBase}/categories)`,
+    )
   }
 
   const body = (await response.json()) as CategoriesApiResponse
 
   if (!body.success || !Array.isArray(body.data)) {
-    return []
+    throw new Error(
+      `Categories API invalid payload: success=${body.success}, message=${body.message ?? 'n/a'}`,
+    )
   }
 
   return body.data
@@ -61,20 +80,29 @@ export async function getCategories(): Promise<Category[]> {
 export async function getCategory(slug: string): Promise<Category | null> {
   'use cache'
 
-  cacheLife({ revalidate: 10, stale: 10, expire:3100 })
+  cacheLife({ revalidate: 60, stale: 10 })
+  cacheTag(`category:${slug}`)
 
-  const response = await fetch(`${process.env.API_URL}/${slug}`, {
-    next: { revalidate: 10 },
+  const apiBase = resolveApiBase()
+  const response = await fetch(`${apiBase}/${slug}`, {
+    cache: 'no-store',
   })
 
   if (!response.ok) {
-    return null
+    if (response.status === 404) {
+      return null
+    }
+    throw new Error(
+      `Category API failed: ${response.status} ${response.statusText} (${apiBase}/${slug})`,
+    )
   }
 
   const body = (await response.json()) as CategoryApiResponse
 
   if (!body.success || !body.data) {
-    return null
+    throw new Error(
+      `Category API invalid payload for "${slug}": success=${body.success}, message=${body.message ?? 'n/a'}`,
+    )
   }
 
   return body.data
