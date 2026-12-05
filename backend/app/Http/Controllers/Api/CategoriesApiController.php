@@ -17,9 +17,9 @@ class CategoriesApiController extends Controller
      */
     public function __invoke(): JsonResponse
     {
-        $payload = Cache::remember(
-            'api:categories:v3',
-            now()->addSeconds(30),
+        $payload = Cache::flexible(
+            'api:categories',
+            [now()->addSeconds(30), now()->addSeconds(60)],
             function () {
                 $categories = Category::with('children')
                     ->whereNull('parent_id')
@@ -27,7 +27,8 @@ class CategoriesApiController extends Controller
                     ->get();
 
                 return CategoryResource::collection($categories)->resolve(request());
-            }
+            },
+            ['seconds' => 10]
         );
 
         return ApiResponse::success($payload);

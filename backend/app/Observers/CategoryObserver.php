@@ -2,6 +2,7 @@
 
 namespace App\Observers;
 
+use App\Jobs\RevalidateNextTagJob;
 use App\Models\Category;
 use App\Models\Image;
 use Illuminate\Support\Facades\Cache;
@@ -14,6 +15,8 @@ class CategoryObserver
      */
     public function created(Category $category): void
     {
+        RevalidateNextTagJob::dispatch('categories');
+        RevalidateNextTagJob::dispatch("category:{$category->slug}");
         Cache::forget('api:categories');
     }
 
@@ -22,6 +25,9 @@ class CategoryObserver
      */
     public function updated(Category $category): void
     {
+        RevalidateNextTagJob::dispatch('categories');
+        RevalidateNextTagJob::dispatch("category:{$category->slug}");
+
         if (! $category->wasChanged('icon_url')) {
             return;
         }
@@ -31,17 +37,17 @@ class CategoryObserver
         if (filled($oldPath)) {
             Storage::disk("s3")->delete($oldPath);
         }
+
+        Cache::forget("api:category:{$category->slug}");
+        Cache::forget("api:categories");
+
     }
     public function updating(Category $category): void
     {
-        Cache::forget("api:category:{$category->slug}");
-        Cache::forget("api:categories");
     }
 
     public function deleting(Category $category): void
     {
-        Cache::forget("api:category:{$category->slug}");
-        Cache::forget("api:categories");
     }
 
     /**
@@ -49,7 +55,10 @@ class CategoryObserver
      */
     public function deleted(Category $category): void
     {
-        //
+        RevalidateNextTagJob::dispatch('categories');
+        RevalidateNextTagJob::dispatch("category:{$category->slug}");
+        Cache::forget("api:category:{$category->slug}");
+        Cache::forget("api:categories");
     }
 
     /**
@@ -57,12 +66,13 @@ class CategoryObserver
      */
     public function restored(Category $category): void
     {
-        //
+        RevalidateNextTagJob::dispatch('categories');
+        RevalidateNextTagJob::dispatch("category:{$category->slug}");
+        Cache::forget("api:category:{$category->slug}");
+        Cache::forget("api:categories");
     }
     public function restoring(Category $category): void
     {
-        Cache::forget("api:category:{$category->slug}");
-        Cache::forget("api:categories");
     }
 
     /**
@@ -70,13 +80,14 @@ class CategoryObserver
      */
     public function forceDeleted(Category $category): void
     {
-        //
+        RevalidateNextTagJob::dispatch('categories');
+        RevalidateNextTagJob::dispatch("category:{$category->slug}");
+        Cache::forget("api:category:{$category->slug}");
+        Cache::forget("api:categories");
     }
 
     public function forceDeleting(Category $category): void
     {
-        Cache::forget("api:category:{$category->slug}");
-        Cache::forget("api:categories");
 
         if (filled($category->icon_url)) {
             Storage::disk("s3")->delete($category->icon_url);
