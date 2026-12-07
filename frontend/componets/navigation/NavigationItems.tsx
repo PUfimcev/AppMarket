@@ -2,9 +2,9 @@
 
 import Link from 'next/link'
 import type { Category, CategoryChild } from '@/services/api/category.service'
-import { useEffect, useMemo, useState } from 'react'
+import {  useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { usePathname } from 'next/navigation'
+
 const navLink =
   'globalnav-link flex h-(--r-globalnav-height) items-center whitespace-nowrap px-2 text-xs leading-none font-normal tracking-tight text-[color:var(--r-globalnav-color)] no-underline transition-[color,opacity,visibility] duration-200 ease-[cubic-bezier(0.4,0,0.6,1)] delay-80 hover:text-[color:var(--r-globalnav-color-hover)]'
 
@@ -21,9 +21,9 @@ type CategoryProps = {
 
 type NavSubItemsProps = CategoryProps & {
   isOut: boolean
+  callback: () => void
 }
 export default function NavigationItems({ categories }: CategoriesProps) {
-  const pathname = usePathname()
 
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
   const [isOut, setIsOut] = useState<boolean>(false)
@@ -32,10 +32,6 @@ export default function NavigationItems({ categories }: CategoriesProps) {
     if (hoveredIndex === null) return null
     return categories[hoveredIndex] ?? null
   }, [hoveredIndex])
-
-  useEffect(() => {
-    setIsOut(false)
-  }, [pathname])
 
   function  outElement(): void {
     setTimeout(() => setHoveredIndex(null), 500)
@@ -52,7 +48,7 @@ export default function NavigationItems({ categories }: CategoriesProps) {
             className="globalnav-item group/item relative flex h-full items-center"
             style={{ animationDelay: `${index * 45}ms` }}
             onMouseEnter={() => {
-              (category?.children?.length ?? 0) > 0
+              ;(category?.children?.length ?? 0) > 0
                 ? setHoveredIndex(index)
                 : setHoveredIndex(null)
               setIsOut(false)
@@ -63,13 +59,16 @@ export default function NavigationItems({ categories }: CategoriesProps) {
               className={navLink}
               transitionTypes={['nav-forward']}
               {...((category?.children?.length ?? 0) ? { 'aria-haspopup': true as const } : {})}
+              onClick={outElement}
             >
               {category.name}
             </Link>
           </li>
         ))}
       </ul>
-      {hoveredCategory?.children?.length && <NavSubItems category={hoveredCategory} isOut={isOut} />}
+      {hoveredCategory?.children?.length && (
+        <NavSubItems category={hoveredCategory} isOut={isOut} callback={outElement} />
+      )}
       {hoveredCategory?.children?.length && !isOut
         ? createPortal(
             <div
@@ -85,7 +84,7 @@ export default function NavigationItems({ categories }: CategoriesProps) {
 }
 
 
-function NavSubItems({ category, isOut }: NavSubItemsProps) {
+function NavSubItems({ category, isOut, callback }: NavSubItemsProps) {
   return (
     <div
       className="globalnav-submenu pointer-events-auto fixed inset-s-0 top-(--r-globalnav-height) z-45 m-0 w-full overflow-hidden bg-(--globalnav-flyout-bg) opacity-100 py-10 px-6"
@@ -96,7 +95,7 @@ function NavSubItems({ category, isOut }: NavSubItemsProps) {
       <div className="globalnav-content w-full py-(--r-globalnav-flyout-spacing)">
         <ul className="m-0 flex list-none flex-col gap-1.5 p-0 min-[834px]:flex-col min-[834px]:flex-wrap min-[834px]:gap-x-11 min-[834px]:gap-y-2">
           {category.children?.map((child, index) => (
-            <SubmenuItem key={child.slug} child={child} index={index} />
+            <SubmenuItem key={child.slug} child={child} index={index} callback={callback} />
           ))}
         </ul>
       </div>
@@ -104,7 +103,15 @@ function NavSubItems({ category, isOut }: NavSubItemsProps) {
   )
 }
 
-function SubmenuItem({ child, index }: { child: CategoryChild; index: number }) {
+function SubmenuItem({
+  child,
+  index,
+  callback,
+}: {
+  child: CategoryChild
+  index: number
+  callback: () => void
+}) {
   const delayMs = index * 70
 
   return (
@@ -116,6 +123,7 @@ function SubmenuItem({ child, index }: { child: CategoryChild; index: number }) 
         style={{
           animation: `globalnav-flyout-link-in 0.5s ease ${delayMs}ms both`,
         }}
+        onClick={callback}
       >
         {child.name}
       </Link>
