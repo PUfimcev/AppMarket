@@ -24,7 +24,7 @@ class CategoryApiController extends Controller
             function () use ($category) {
                 $category->loadMissing(
                     $category->parent_id === null
-                        ? ['children', 'images']
+                        ? ['children.images', 'images']
                         : ['parent', 'images']
                 );
 
