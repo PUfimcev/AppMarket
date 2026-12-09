@@ -9,7 +9,7 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::middleware('throttle:api')->group(function () {
-    Route::get('categories', CategoriesApiController::class);
-    Route::get('{category:slug}', CategoryApiController::class);
-});
+
+Route::get('categories', CategoriesApiController::class);
+Route::get('{category:slug}', CategoryApiController::class);
+

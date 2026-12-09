@@ -32,19 +32,19 @@ class AppServiceProvider extends ServiceProvider
             'image' => Image::class,
         ]);
 
-        RateLimiter::for('api', function (Request $request){
-            if($request->user()?->is_admin){
-                return Limit::none();
-            }
-
-            return [
-                Limit::perMinute(60)->by(
-                    $request->user()?->id ?: $request->ip()
-                ),
-                Limit::perHour(100)->by(
-                    $request->user()?->id ?: $request->ip()
-                ),
-            ];
-        });
+//        RateLimiter::for('api', function (Request $request){
+//            if($request->user()?->is_admin){
+//                return Limit::none();
+//            }
+//
+//            return [
+//                Limit::perMinute(60)->by(
+//                    $request->user()?->id ?: $request->ip()
+//                ),
+//                Limit::perHour(100)->by(
+//                    $request->user()?->id ?: $request->ip()
+//                ),
+//            ];
+//        });
     }
 }

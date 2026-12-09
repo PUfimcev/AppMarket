@@ -1,16 +1,16 @@
 
-import { Suspense } from 'react'
 import CategoryContent from '@/componets/category/CategoryContent'
 import { Metadata } from 'next'
-import { getCategory } from '@/services/api/category.service'
+import { getCategoryCached } from '@/services/api/category.service'
+import { Suspense } from 'react'
 
-type CategoryContentProps = {
+type PageProps = {
   params: Promise<{ slug: string }>
 }
 
-export async function generateMetadata({ params }: CategoryContentProps): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
-  const category = await getCategory(slug)
+  const category = await getCategoryCached(slug)
 
   if (!category) {
     return { title: 'Category not found' }
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: CategoryContentProps): Promis
   }
 }
 
-export default async function CategoryPage({ params }: CategoryContentProps) {
+export default async function CategoryPage({ params }: PageProps) {
 
   return (
     <main className="mx-auto flex w-full flex-1 flex-col py-8 sm:py-12">
