@@ -1,4 +1,5 @@
 import { cacheLife, cacheTag } from 'next/cache'
+import { cache } from 'react'
 
 type Image = {
   path: string | null
@@ -57,9 +58,7 @@ export async function getCategories(): Promise<Category[]> {
 
 
   const apiBase = resolveApiBase()
-  const response = await fetch(`${apiBase}/categories`, {
-    cache: 'no-store',
-  })
+  const response = await fetch(`${apiBase}/categories`)
 
   if (!response.ok) {
     throw new Error(
@@ -84,9 +83,7 @@ export async function getCategory(slug: string): Promise<Category | null> {
   cacheTag(`category:${slug}`)
 
   const apiBase = resolveApiBase()
-  const response = await fetch(`${apiBase}/${slug}`, {
-    cache: 'no-store',
-  })
+  const response = await fetch(`${apiBase}/${slug}`)
 
   if (!response.ok) {
     if (response.status === 404) {
@@ -107,3 +104,5 @@ export async function getCategory(slug: string): Promise<Category | null> {
 
   return body.data
 }
+
+export const getCategoryCached = cache((slug: string): Promise<Category | null> => getCategory(slug))

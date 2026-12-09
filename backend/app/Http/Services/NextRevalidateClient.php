@@ -2,31 +2,39 @@
 
 namespace App\Http\Services;
 
+use Illuminate\Container\Attributes\Config;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
 class NextRevalidateClient
 {
+
+    public function __construct(
+        #[Config('services.next_revalidate.key')]
+        private readonly ?string $secret,
+        #[Config('services.next_revalidate.path')]
+        private readonly ?string $basePath,
+        #[Config('services.next_revalidate.timeout', 5)]
+        private readonly int $httpTimeout,
+    ) {}
     public function revalidateTag(string $tag): void
     {
-        $secret = config('services.next_revalidate.key');
-        $baseUrl = rtrim((string) config('services.next_revalidate.path'), '/');
-        $httpTimeout = (int) config('services.next_revalidate.timeout', 5);
+        $baseUrl = rtrim($this->basePath, '/');
 
-        if ($secret === null || $secret === '' || $baseUrl === '') {
+        if ($this->secret === null || $this->secret === '' || $baseUrl === '') {
             throw new RuntimeException('Next revalidate is not configured (NEXT_REVALIDATE_API_KEY / NEXT_API_PATH).');
         }
 
         $timestampMs = (string) (int) round(microtime(true) * 1000);
 
         try {
-            $response = Http::timeout($httpTimeout)
+            $response = Http::timeout($this->httpTimeout)
                 ->retry(2, 200, function ($exception) {
                     return $exception instanceof ConnectionException;
                 })
                 ->withHeaders([
-                    'x-revalidate-signature' => hash_hmac('sha256', $tag, $secret),
+                    'x-revalidate-signature' => hash_hmac('sha256', $tag, $this->secret),
                     'x-revalidate-timestamp' => $timestampMs,
                 ])
                 ->get("{$baseUrl}/revalidate", [

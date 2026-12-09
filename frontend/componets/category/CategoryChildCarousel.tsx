@@ -7,7 +7,7 @@ import CategoryChildCard from '@/componets/category/CategoryChildCard'
 import type { CategoryChild } from '@/services/api/category.service'
 
 type CategoryChildCarouselProps = {
-  items: CategoryChild[]
+  items: CategoryChild[] | undefined
 }
 
 export default function CategoryChildCarousel({ items }: CategoryChildCarouselProps) {
@@ -46,7 +46,7 @@ export default function CategoryChildCarousel({ items }: CategoryChildCarouselPr
     <div className="embla">
       <div className="embla__viewport w-full overflow-hidden px-[10px] pt-[10px]" ref={emblaRef}>
         <ul className="embla__container m-0 flex touch-pan-y list-none items-stretch gap-6 p-0">
-          {items.map((child, index) => (
+          {items?.map((child, index) => (
             <li
               key={child.slug ?? index}
               className="embla__slide box-border min-w-0 shrink-0 grow-0 basis-[86%] overflow-visible md:basis-[62%] lg:basis-[31%]"
