@@ -32,6 +32,13 @@ class AppServiceProvider extends ServiceProvider
             'image' => Image::class,
         ]);
 
+        RateLimiter::for('search', function (Request $request) {
+            return [
+                Limit::perMinute(60)->by($request->ip()),
+                Limit::perHour(300)->by($request->ip()),
+            ];
+        });
+
 //        RateLimiter::for('api', function (Request $request){
 //            if($request->user()?->is_admin){
 //                return Limit::none();
