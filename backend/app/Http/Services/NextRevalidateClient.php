@@ -7,16 +7,16 @@ use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
-class NextRevalidateClient
+readonly class NextRevalidateClient
 {
 
     public function __construct(
         #[Config('services.next_revalidate.key')]
-        private readonly ?string $secret,
+        private ?string $secret,
         #[Config('services.next_revalidate.path')]
-        private readonly ?string $basePath,
+        private ?string $basePath,
         #[Config('services.next_revalidate.timeout', 5)]
-        private readonly int $httpTimeout,
+        private int     $httpTimeout,
     ) {}
     public function revalidateTag(string $tag): void
     {
@@ -37,20 +37,24 @@ class NextRevalidateClient
                     'x-revalidate-signature' => hash_hmac('sha256', $tag, $this->secret),
                     'x-revalidate-timestamp' => $timestampMs,
                 ])
-                ->get("{$baseUrl}/revalidate", [
+                ->get("$baseUrl/revalidate", [
                     'tag' => $tag,
                 ]);
         } catch (ConnectionException $e) {
-            throw $e;
+            throw new RuntimeException(
+                "Next revalidate connection failed for tag [$tag]: {$e->getMessage()}",
+                0,
+                $e,
+            );
         }
 
         if ($response->status() === 401) {
-            throw new RuntimeException("Next revalidate rejected request for tag [{$tag}] (check secret/signature).");
+            throw new RuntimeException("Next revalidate rejected request for tag [$tag] (check secret/signature).");
         }
 
         if ($response->failed()) {
             throw new RuntimeException(
-                "Next revalidate failed for tag [{$tag}]: HTTP {$response->status()}",
+                "Next revalidate failed for tag [$tag]: HTTP {$response->status()}",
             );
         }
     }

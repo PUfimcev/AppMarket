@@ -13,12 +13,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Scout\Searchable;
 
 #[Fillable(["parent_id", "slug", "name", "description", "new_text", "icon_url"])]
 #[ObservedBy([CategoryObserver::class])]
 class Category extends Model
 {
-    use HasFactory, Notifiable, softDeletes;
+    use HasFactory, Notifiable, softDeletes, Searchable;
 
     protected $appends = ['parent_name'];
 
@@ -46,6 +47,21 @@ class Category extends Model
         return Attribute::make(
             get: fn () => $this->parent_id ? $this->parent->name : null,
         );
+    }
+
+    public function toSearchableArray(): array
+    {
+        return [
+            'slug' => $this->slug,
+            'name' => $this->name,
+            'description' => $this->description,
+            'newText' => $this->new_text,
+        ];
+    }
+
+    public function searchableAs(): string
+    {
+        return 'categories';
     }
 
 }
