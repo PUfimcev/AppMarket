@@ -1,11 +1,11 @@
 import { notFound } from 'next/navigation'
 import { Category, getCategoryCached } from '@/services/api/category.service'
-import CategoryChildNav from '@/componets/category/CategoryChildNav'
-import CategoryChildCarousel from '@/componets/category/CategoryChildCarousel'
+import CategoryChildNav from '@/components/category/CategoryChildNav'
+import CategoryChildCarousel from '@/components/category/CategoryChildCarousel'
 
 type Props = { params: Promise<{ slug: string }> }
 
-export default async function CategoryContent({ params }: Props) {
+export default async function CategoryView({ params }: Props) {
   const { slug } = await params
   const category: Category | null = await getCategoryCached(slug)
 

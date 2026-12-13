@@ -48,7 +48,7 @@ export default function NavigationItems({ categories }: CategoriesProps) {
             className="globalnav-item group/item relative flex h-full items-center"
             style={{ animationDelay: `${index * 45}ms` }}
             onMouseEnter={() => {
-              ;(category?.children?.length ?? 0) > 0
+              (category?.children?.length ?? 0) > 0
                 ? setHoveredIndex(index)
                 : setHoveredIndex(null)
               setIsOut(false)

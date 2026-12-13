@@ -113,7 +113,8 @@ main {
     visibility var(--r-globalnav-duration-medium) step-end;
 }
 
-.globalnav-submenu {
+.globalnav-submenu,
+.globalnav-search-flyout {
   transition:
     max-height 0.32s cubic-bezier(0.4, 0, 0.6, 1),
     opacity var(--r-globalnav-duration-medium) cubic-bezier(0.4, 0, 0.6, 1),
@@ -208,12 +209,14 @@ main {
   }
 
   .globalnav-submenu,
+  .globalnav-search-flyout,
   .globalnav-curtain {
     transition: none;
   }
 
-  .globalnav-item:is(:hover, :focus-within) .animate-globalnav-flyout-link-in {
-    animation: none;
+  .globalnav-item:is(:hover, :focus-within) .animate-globalnav-flyout-link-in,
+  .globalnav-search-flyout {
+    animation: none !important;
   }
 
   ::view-transition-group(*),

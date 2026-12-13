@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import CategoryImage from '@/componets/category/CategoryImage'
+import CategoryImage from '@/components/category/CategoryImage'
 import type { CategoryChild } from '@/services/api/category.service'
 
 export type CategoryChildProps = {

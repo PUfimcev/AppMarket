@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline'
-import CategoryChildCard from '@/componets/category/CategoryChildCard'
+import CategoryChildCard from '@/components/category/CategoryChildCard'
 import type { CategoryChild } from '@/services/api/category.service'
 
 type CategoryChildCarouselProps = {

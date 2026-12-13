@@ -8,7 +8,6 @@ use App\Http\Services\ApiResponse;
 use App\Models\Category;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\DB;
 
 class CategoryApiController extends Controller
 {
