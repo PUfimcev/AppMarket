@@ -29,12 +29,12 @@ class CategoryApiTest extends TestCase
 
         $parentDto = CreateCategoryDTO::from($metaParent);
         $parent = Category::factory()->parent($parentDto)->create();
-        $childDto = CreateCategoryDTO::from($metaChildren, 1);
-        $child = Category::factory()->child($childDto, 1)->create();
+        $childDto = CreateCategoryDTO::from($metaChildren, $parent->id);
+        $child = Category::factory()->child($childDto, $parent->id)->create();
 
         $this->assertDatabaseCount('categories', 2);
         $this->assertDatabaseHas('categories', ['name' => $parent->name, 'slug' => $parent->slug, 'parent_id' => null] );
-        $this->assertDatabaseHas('categories', ['name' => $child->name, 'slug' => $child->slug, 'parent_id' => 1] );
+        $this->assertDatabaseHas('categories', ['name' => $child->name, 'slug' => $child->slug, 'parent_id' => $parent->id] );
 
         $responseParent = $this->get('/api/mac');
         $responseChild = $this->get('/api/macbook-air');

@@ -1,5 +1,6 @@
 <?php
 
+use App\Console\Commands\DatabaseBackupCommand;
 use App\Console\Commands\OptimizationCommand;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
@@ -21,5 +22,7 @@ Artisan::command('log:clear', function () {
 })->purpose('Clear application logs')->weekly();
 
 Schedule::command(OptimizationCommand::class)->daily();
+
+Schedule::command(DatabaseBackupCommand::class)->dailyAt('15:25')->withoutOverlapping()->onOneServer();
 
 

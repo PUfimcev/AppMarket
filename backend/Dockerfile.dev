@@ -3,10 +3,14 @@ FROM php:8.5.12-fpm
 ARG REDIS_PECL_VERSION=6.3.0
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    curl unzip zip \
+    curl unzip zip ca-certificates gnupg \
     libpq-dev libzip-dev libicu-dev \
     libpng-dev libjpeg62-turbo-dev libfreetype6-dev \
     $PHPIZE_DEPS \
+    && curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc | gpg --dearmor -o /usr/share/keyrings/postgresql-keyring.gpg \
+    && . /etc/os-release && echo "deb [signed-by=/usr/share/keyrings/postgresql-keyring.gpg] http://apt.postgresql.org/pub/repos/apt ${VERSION_CODENAME}-pgdg main" > /etc/apt/sources.list.d/pgdg.list \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends postgresql-client-18 \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install pdo pdo_pgsql gd intl zip bcmath pcntl posix \
     && pecl install "redis-${REDIS_PECL_VERSION}" \
