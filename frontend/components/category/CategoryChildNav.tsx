@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
 import Link from 'next/link'
-import CategoryImage from '@/componets/category/CategoryImage'
+import CategoryImage from '@/components/category/CategoryImage'
 import type { CategoryChild } from '@/services/api/category.service'
 import { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/react/20/solid'
 

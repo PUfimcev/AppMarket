@@ -1,11 +1,11 @@
 import { Suspense } from 'react'
-import Navigation from '@/componets/navigation/Navigation'
-import NavigationSkeleton from '@/componets/ui/NavigationSkeleton'
-import BrandLogo from '@/componets/navigation/BrandLogo'
-import SearchButton from '@/componets/navigation/SearchButton'
-import UserButton from '@/componets/navigation/UserButton'
-import CartButton from '@/componets/navigation/CartButton'
-import BurgerButton from '@/componets/navigation/BurgerButton'
+import Navigation from '@/components/navigation/Navigation'
+import NavigationSkeleton from '@/components/ui/NavigationSkeleton'
+import BrandLogo from '@/components/navigation/BrandLogo'
+import HeaderSearchButton from '@/components/navigation/HeaderSearchButton'
+import UserButton from '@/components/navigation/UserButton'
+import CartButton from '@/components/navigation/CartButton'
+import BurgerButton from '@/components/navigation/BurgerButton'
 
 export default function Header() {
   return (
@@ -18,7 +18,7 @@ export default function Header() {
         <Suspense fallback={<NavigationSkeleton />}>
           <Navigation />
         </Suspense>
-        <SearchButton />
+        <HeaderSearchButton />
         <UserButton />
         <CartButton />
         <BurgerButton />

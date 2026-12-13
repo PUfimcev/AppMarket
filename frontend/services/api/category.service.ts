@@ -1,3 +1,4 @@
+import { resolveApiBase } from '@/services/api/client'
 import { cacheLife, cacheTag } from 'next/cache'
 import { cache } from 'react'
 
@@ -37,17 +38,6 @@ type CategoryApiResponse = {
   success: boolean
   message: string
   data: Category
-}
-
-function resolveApiBase(): string {
-  const fromEnv = process.env.API_URL?.replace(/\/$/, '')
-  if (fromEnv) {
-    return fromEnv
-  }
-  if (process.env.NEXT_PUBLIC_API_URL === '/api') {
-    return 'http://nginx/api'
-  }
-  return 'http://localhost/api'
 }
 
 export async function getCategories(): Promise<Category[]> {

@@ -8,7 +8,6 @@ use App\Http\Services\ApiResponse;
 use App\Models\Category;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\DB;
 
 class CategoriesApiController extends Controller
 {
@@ -20,7 +19,7 @@ class CategoriesApiController extends Controller
         $payload = Cache::flexible(
             'api:categories',
             [now()->addSeconds(30), now()->addSeconds(60)],
-            function () {
+            static function () {
                 $categories = Category::with('children.images')
                     ->whereNull('parent_id')
                     ->orderBy('id')

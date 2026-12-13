@@ -1,4 +1,4 @@
-import Skeleton from '@/componets/ui/Skeleton'
+import Skeleton from '@/components/ui/Skeleton'
 
 const PLACEHOLDER_WIDTHS = ['w-9', 'w-14', 'w-10', 'w-24', 'w-16', 'w-20'] as const
 

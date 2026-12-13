@@ -1,7 +1,7 @@
 import { Inter } from 'next/font/google'
 import './globals.css'
-import Header from '@/componets/Header'
-import PageTransition from "@/componets/PageTransition";
+import Header from '@/components/layout/Header'
+import PageTransition from '@/components/layout/PageTransition'
 
 const inter = Inter({
   subsets: ['latin', 'cyrillic'],
@@ -24,10 +24,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         )}
       </head>
       <body className="flex min-h-dvh flex-col bg-background font-sans text-foreground antialiased">
-        <Header/>
-        <PageTransition>
-            {children}
-        </PageTransition>
+          <Header />
+          <PageTransition>{children}</PageTransition>
       </body>
     </html>
   )

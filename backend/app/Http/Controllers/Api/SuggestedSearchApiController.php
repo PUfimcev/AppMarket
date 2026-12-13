@@ -10,7 +10,7 @@ use App\Models\Category;
 use Dedoc\Scramble\Attributes\QueryParameter;
 use Illuminate\Http\JsonResponse;
 
-class SearchApiController extends Controller
+class SuggestedSearchApiController extends Controller
 {
     #[QueryParameter('q', description: 'Search text (category name, slug)', required: true, example: 'games')]
     public function __invoke(SearchRequest $request): JsonResponse
@@ -19,10 +19,8 @@ class SearchApiController extends Controller
 
         $result = Category::search($query)->options(['matchingStrategy' => 'all'])->get();
 
-        if ($result->isEmpty()) {
-            return ApiResponse::error('No categories found', 404);
-        }
-
-        return ApiResponse::success(CategoriesResource::collection($result)->resolve($request));
+        return ApiResponse::success(
+            CategoriesResource::collection($result)->resolve($request),
+        );
     }
 }

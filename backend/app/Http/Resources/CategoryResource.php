@@ -26,11 +26,11 @@ class CategoryResource extends JsonResource
                     : null,
                 'images' => $this->when(
                     $this->relationLoaded('images') && $this->images->isNotEmpty(),
-                    fn () => ImageResource::collection($this->images),
+                    fn () => ImageResource::collection($this->images)->resolve($request),
                 ),
                 'children' => $this->when(
                     $this->relationLoaded('children'),
-                    fn () => CategoryResource::collection($this->children),
+                    fn () => CategoryResource::collection($this->children)->resolve($request),
                 ),
             ],
             $this->parentPayload(),

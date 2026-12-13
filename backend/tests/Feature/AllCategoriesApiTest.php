@@ -13,7 +13,7 @@ class AllCategoriesApiTest extends TestCase
      */
     public function test_example(): void
     {
-        $response = $this->get('/api/top-categories');
+        $response = $this->get('/api/categories');
 
         $response->assertStatus(200);
 
