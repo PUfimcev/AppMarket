@@ -1,10 +1,6 @@
 export function resolveApiBase(): string {
-  const fromEnv = process.env.API_URL?.replace(/\/$/, '')
-  if (fromEnv) {
-    return fromEnv
+  if (typeof window === 'undefined') {
+    return (process.env.API_URL ?? 'http://nginx/api').replace(/\/$/, '')
   }
-  if (process.env.NEXT_PUBLIC_API_URL === '/api') {
-    return 'http://nginx/api'
-  }
-  return 'http://localhost/api'
+  return (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost/api').replace(/\/$/, '')
 }
