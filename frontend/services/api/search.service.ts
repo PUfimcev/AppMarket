@@ -3,6 +3,8 @@ import { resolveApiBase } from '@/services/api/client'
 export type SearchHit = {
   slug: string
   name: string
+  description?: string
+  icon_url?: string
 }
 
 type SearchApiResponse = {
@@ -48,9 +50,6 @@ export async function getSuggestedSearchData(query: string): Promise<SearchHit[]
   const url = `${apiBase}/suggestedsearch?${new URLSearchParams({ q })}`
 
   const response = await fetch(url, { cache: 'no-store' })
-
-  console.log(response)
-
 
   if (response.status === 404) {
     return []
