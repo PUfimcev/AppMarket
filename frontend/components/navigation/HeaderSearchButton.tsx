@@ -72,6 +72,7 @@ export default function HeaderSearchButton() {
                   query={query}
                   onQueryChange={setQuery}
                   isOut={isOut}
+                  closeFlyout={closeFlyout}
                 />
                 <HeaderSearchResult query={query} />
               </div>
