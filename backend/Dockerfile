@@ -1,8 +1,7 @@
-FROM php:8.5.12-fpm
+FROM php:8.6.0-fpm
 
-ARG REDIS_PECL_VERSION=6.3.0
-
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN --mount=type=bind,from=ghcr.io/php/pie:1.6.4-bin,source=/pie,target=/usr/local/bin/pie \
+    apt-get update && apt-get install -y --no-install-recommends \
     curl unzip zip ca-certificates gnupg \
     libpq-dev libzip-dev libicu-dev \
     libpng-dev libjpeg62-turbo-dev libfreetype6-dev \
@@ -13,8 +12,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && apt-get install -y --no-install-recommends postgresql-client-18 \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install pdo pdo_pgsql gd intl zip bcmath pcntl posix \
-    && pecl install "redis-${REDIS_PECL_VERSION}" \
-    && docker-php-ext-enable redis \
+    && pie install --no-cache "phpredis/phpredis:^6.4@RC" \
     && apt-get purge -y --auto-remove $PHPIZE_DEPS \
     && rm -rf /var/lib/apt/lists/*
 
