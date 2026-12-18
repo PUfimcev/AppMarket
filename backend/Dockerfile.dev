@@ -3,7 +3,7 @@ FROM php:8.6.0-fpm
 RUN --mount=type=bind,from=ghcr.io/php/pie:1.6.4-bin,source=/pie,target=/usr/local/bin/pie \
     apt-get update && apt-get install -y --no-install-recommends \
     curl unzip zip ca-certificates gnupg \
-    libpq-dev libzip-dev libicu-dev \
+    libpq-dev libzip-dev libicu-dev libonig-dev libxml2-dev \
     libpng-dev libjpeg62-turbo-dev libfreetype6-dev \
     $PHPIZE_DEPS \
     && curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc | gpg --dearmor -o /usr/share/keyrings/postgresql-keyring.gpg \
@@ -11,7 +11,7 @@ RUN --mount=type=bind,from=ghcr.io/php/pie:1.6.4-bin,source=/pie,target=/usr/loc
     && apt-get update \
     && apt-get install -y --no-install-recommends postgresql-client-18 \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install pdo pdo_pgsql gd intl zip bcmath pcntl posix \
+    && docker-php-ext-install pdo pdo_pgsql gd intl zip bcmath pcntl posix mbstring xml \
     && pie install --no-cache "phpredis/phpredis:^6.4@RC" \
     && apt-get purge -y --auto-remove $PHPIZE_DEPS \
     && rm -rf /var/lib/apt/lists/*

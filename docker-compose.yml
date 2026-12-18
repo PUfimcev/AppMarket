@@ -55,6 +55,8 @@ services:
         condition: service_healthy
       meilisearch:
         condition: service_healthy
+    volumes:
+      - laravel_storage:/var/www/storage
     networks:
       - appmarket
 
@@ -146,6 +148,8 @@ services:
         condition: service_healthy
       meilisearch:
         condition: service_healthy
+    volumes:
+      - laravel_storage:/var/www/storage
     networks:
       - appmarket
 
@@ -165,10 +169,13 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+    volumes:
+      - laravel_storage:/var/www/storage
     networks:
       - appmarket
 
 volumes:
+  laravel_storage:
   redis_data:
   rabbitmq_data:
   postgres_data:
