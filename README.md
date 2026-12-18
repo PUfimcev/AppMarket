@@ -122,7 +122,7 @@ PhpStorm: PHPUnit config `backend/phpunit.xml`, PHP interpreter **Docker Compose
 ## Ops notes
 
 - **nginx 502 on `/api`:** after `docker compose up` / rebuild **backend**, restart nginx (`docker compose restart nginx`) so FastCGI resolves the new container IP.
-- **DB backup:** `php artisan db:backup` (needs `postgresql-client-18` in backend image). Scheduled in `routes/console.php`; files under `backend/storage/app/backups/`. Restore via `psql` into `appmarket`, not R2.
+- **DB backup:** `php artisan db:backup` (needs `postgresql-client-18` in backend image). Scheduled in `routes/console.php`; files under `storage/app/backups/` (persisted in prod via Docker volume `laravel_storage` on `backend` / `worker` / `scheduler`). Restore via `psql` into `appmarket`, not R2. On first prod deploy with an empty volume, init dirs once: `docker compose exec backend php artisan storage:link` and ensure `storage/framework/{sessions,views,cache/data}`, `storage/logs`, `storage/app/backups` exist (`www-data` writable).
 - **R2:** category images live in bucket; DB stores URLs. `FILESYSTEM_DISK=s3` in `backend/.env`.
 - **Scout:** reindex after large catalog changes: `scout:import` / `scout:flush` on `Category`.
 

@@ -12,18 +12,22 @@ services:
       dockerfile: Dockerfile.dev
     volumes:
       - ./backend:/var/www
+      # overrides prod `laravel_storage` — backups/logs stay on the host
+      - ./backend/storage:/var/www/storage
 
   worker:
     build:
       dockerfile: Dockerfile.dev
     volumes:
       - ./backend:/var/www
+      - ./backend/storage:/var/www/storage
 
   scheduler:
     build:
       dockerfile: Dockerfile.dev
     volumes:
       - ./backend:/var/www
+      - ./backend/storage:/var/www/storage
 
   postgres:
     ports:
