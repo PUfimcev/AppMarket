@@ -7,6 +7,7 @@ use App\Http\Requests\AuthRequest;
 use App\Http\Resources\UserResource;
 use App\Http\Services\ApiResponse;
 use App\Models\User;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -22,11 +23,13 @@ class AuthController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
+        event(new Registered($user));
+
         Auth::login($user);
 
         return ApiResponse::success(
             new UserResource($user),
-            'User registered successfully',
+            'User registered successfully. Verify your email address.',
             201
         );
     }
@@ -34,8 +37,9 @@ class AuthController extends Controller
     public function login(AuthRequest $request): JsonResponse
     {
         $credentials = $request->only('email', 'password');
+        $isRememberMe = $request->boolean('remember');
 
-        if (! Auth::attempt($credentials)) {
+        if (! Auth::attempt($credentials, $isRememberMe)) {
             return ApiResponse::error('Invalid credentials', 401);
         }
 
@@ -55,5 +59,13 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return ApiResponse::success(null, 'Logged out successfully');
+    }
+
+    public function user(Request $request): JsonResponse
+    {
+        return ApiResponse::success(
+            new UserResource($request->user()),
+            'User retrieved successfully',
+        );
     }
 }
