@@ -123,4 +123,9 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    | Public site origin for links in emails (browser). Not Docker hostnames.
+    */
+    'frontend_url' => env('APP_FRONTEND_PATH', env('APP_URL', 'http://localhost')),
+
 ];
