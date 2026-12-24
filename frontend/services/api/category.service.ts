@@ -48,7 +48,9 @@ export async function getCategories(): Promise<Category[]> {
 
 
   const apiBase = resolveApiBase()
-  const response = await fetch(`${apiBase}/categories`)
+  const response = await fetch(`${apiBase}/categories`, {
+    next: { tags: ['categories'], revalidate: 60 },
+  })
 
   if (!response.ok) {
     throw new Error(
@@ -66,6 +68,10 @@ export async function getCategories(): Promise<Category[]> {
 
   return body.data
 }
+
+/** One fetch per request when called from several Server Components (nav + home). */
+export const getCategoriesCached = cache((): Promise<Category[]> => getCategories())
+
 export async function getCategory(slug: string): Promise<Category | null> {
   'use cache'
 

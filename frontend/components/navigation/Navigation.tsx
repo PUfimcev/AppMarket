@@ -1,8 +1,8 @@
-import { getCategories } from '@/services/api/category.service'
+import { getCategoriesCached } from '@/services/api/category.service'
 import NavigationItems from '@/components/navigation/NavigationItems'
 
 export default async function Navigation() {
-  const categories = await getCategories()
+  const categories = await getCategoriesCached()
 
   return (
       <nav

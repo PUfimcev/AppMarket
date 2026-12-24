@@ -38,11 +38,11 @@ class EmailVerificationController extends Controller
         $user = $request->user();
 
         if ($user->hasVerifiedEmail()) {
-            return ApiResponse::error('Email already verified', 400);
+            return ApiResponse::success('Email already verified');
         }
 
         $user->sendEmailVerificationNotification();
 
-        return ApiResponse::success(null, 'Verification link sent');
+        return ApiResponse::success(null, "Verification link sent $user->email");
     }
 }
