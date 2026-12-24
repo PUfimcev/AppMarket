@@ -3,7 +3,7 @@ import Image from 'next/image'
 type CategoryImageProps = {
   path: string | null | undefined
   alt: string
-  size?: 'icon' | 'card'
+  size?: 'icon' | 'card' | 'hero' | 'herocard'
 }
 
 export default function CategoryImage({
