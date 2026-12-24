@@ -72,6 +72,10 @@ main {
   color: inherit;
 }
 
+main.home-page {
+  padding-inline: 0;
+}
+
 .globalnav-content {
   box-sizing: border-box;
   width: 100%;

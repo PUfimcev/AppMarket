@@ -20,7 +20,7 @@ class CategoriesApiController extends Controller
             'api:categories',
             [now()->addSeconds(30), now()->addSeconds(60)],
             static function () {
-                $categories = Category::with('children.images')
+                $categories = Category::with(['images', 'children.images'])
                     ->whereNull('parent_id')
                     ->orderBy('id')
                     ->get();
