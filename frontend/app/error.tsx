@@ -22,13 +22,13 @@ export default function Error({ error, reset }: ErrorProps) {
           <button
             type="button"
             onClick={reset}
-            className="inline-flex min-w-[11rem] items-center justify-center rounded-full bg-[#0071e3] px-7 py-3 text-base font-medium text-white transition-colors hover:bg-[#0077ed] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071e3]"
+            className="inline-flex min-w-[11rem] items-center justify-center rounded-full bg-[#0071e3] px-7 py-3 text-base font-medium text-white transition-colors hover:bg-[#0077ed] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071e3] sm:cursor-pointer"
           >
             Try again
           </button>
           <Link
             href="/"
-            className="text-lg text-[#0071e3] transition-colors hover:text-[#0077ed] hover:underline dark:text-[#2997ff] dark:hover:text-[#47a1ff]"
+            className="text-lg text-[#0071e3] transition-colors hover:text-[#0077ed] hover:underline dark:text-[#2997ff] dark:hover:text-[#47a1ff] sm:cursor-pointer"
             transitionTypes={['nav-forward']}
           >
             Go to homepage

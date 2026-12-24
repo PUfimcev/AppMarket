@@ -47,7 +47,7 @@ class AppServiceProvider extends ServiceProvider
         VerifyEmail::createUrlUsing(function ($notifiable) {
             $signedApiUrl = URL::temporarySignedRoute(
                 'verification.verify',
-                now()->addMinutes(config('auth.verification.expire', 60)),
+                now()->addMinutes(60),
                 [
                     'id' => $notifiable->getKey(),
                     'hash' => sha1($notifiable->getEmailForVerification()),
@@ -57,8 +57,7 @@ class AppServiceProvider extends ServiceProvider
             $query = parse_url($signedApiUrl, PHP_URL_QUERY);
             $base = rtrim((string) config('app.frontend_url'), '/');
 
-            // Next page /verify-email forwards to Laravel API with the same signed query
-            return $base.'/verify-email?'.$query;
+            return $base.'/verify-email?'.$query.'&id='.$notifiable->getKey().'&hash='.sha1($notifiable->getEmailForVerification());
         });
 
         RateLimiter::for('search', function (Request $request) {
