@@ -16,7 +16,7 @@ class ListUsers extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            static::backAction(static::$resource, 'index'),
+            static::backAction($this->previousUrl ?? UserResource::getUrl('index')),
             CreateAction::make(),
         ];
     }
