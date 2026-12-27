@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Users\Pages;
 
+use App\Filament\Resources\Categories\CategoryResource;
 use App\Filament\Resources\Users\Concerns\SyncsUserPrimaryRole;
 use App\Filament\Resources\Users\UserResource;
 use App\Filament\Service\CustomActions;
@@ -28,7 +29,7 @@ class EditUser extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            static::backAction(static::$resource, 'index'),
+            static::backAction($this->previousUrl ?? UserResource::getUrl('index')),
             ViewAction::make(),
             DeleteAction::make(),
         ];
