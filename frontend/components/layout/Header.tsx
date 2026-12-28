@@ -5,7 +5,8 @@ import BrandLogo from '@/components/navigation/BrandLogo'
 import HeaderSearchButton from '@/components/navigation/HeaderSearchButton'
 import UserButton from '@/components/navigation/UserButton'
 import CartButton from '@/components/navigation/CartButton'
-import BurgerButton from '@/components/navigation/BurgerButton'
+import MobileNavigation from '@/components/navigation/MobileNavigation'
+import BurgerMenuSkeleton from '@/components/ui/BurgerMenuSkeleton'
 
 export default function Header() {
   return (
@@ -21,7 +22,9 @@ export default function Header() {
         <HeaderSearchButton />
         <UserButton />
         <CartButton />
-        <BurgerButton />
+        <Suspense fallback={<BurgerMenuSkeleton />}>
+          <MobileNavigation />
+        </Suspense>
       </div>
     </header>
   )
