@@ -1,6 +1,6 @@
 import { resolveApiBase } from '@/services/api/client'
 
-type ApiResponse = {
+export type ApiResponse = {
   success: boolean
   message: string
   errors?: Record<string, string[]>
@@ -14,7 +14,7 @@ function xsrfTokenFromCookie(): string | null {
   return match ? decodeURIComponent(match[1]) : null
 }
 
-async function ensureSanctumCsrf(apiBase: string): Promise<void> {
+export async function ensureSanctumCsrf(apiBase: string): Promise<void> {
   const origin = apiBase.replace(/\/api\/?$/, '') || ''
 
   await fetch(`${origin}/sanctum/csrf-cookie`, {
@@ -23,7 +23,7 @@ async function ensureSanctumCsrf(apiBase: string): Promise<void> {
   })
 }
 
-async function readApiResponse(response: Response): Promise<ApiResponse> {
+export async function readApiResponse(response: Response): Promise<ApiResponse> {
   const body = (await response.json().catch(() => null)) as ApiResponse | null
   const message = body?.message || `Request failed (${response.status})`
 
