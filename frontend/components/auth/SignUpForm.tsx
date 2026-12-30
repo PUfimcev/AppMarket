@@ -1,11 +1,11 @@
 'use client'
 
 import { useActionState, useEffect, useLayoutEffect, useState } from 'react'
-import SignUpButton from '@/components/auth/SignUpButton'
-import AuthFormField from '@/components/auth/AuthFormField'
-import { registerAction, type AuthFormState } from '@/services/actions/actions'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
+import SignUpButton from '@/components/auth/SignUpButton'
+import AuthFormField from '@/components/auth/AuthFormField'
+import { registerFormAction, type AuthFormState } from '@/services/auth/auth-form-actions'
 
 const initialState: AuthFormState | undefined = undefined
 
@@ -18,7 +18,7 @@ const emptyRegisterFields = {
 
 export default function SignUpForm() {
   const router = useRouter()
-  const [state, formAction] = useActionState(registerAction, initialState)
+  const [state, formAction] = useActionState(registerFormAction, initialState)
   const [fields, setFields] = useState(emptyRegisterFields)
 
   useEffect(() => {
@@ -31,6 +31,14 @@ export default function SignUpForm() {
       }))
     }
   }, [state])
+
+  useLayoutEffect(() => {
+    if (!state?.success) {
+      return
+    }
+    toast.success(state.message ?? 'Account created')
+    router.replace('/', { transitionTypes: ['nav-forward'] })
+  }, [state, router])
 
   return (
     <form action={formAction} className="flex w-full flex-col gap-4">
@@ -58,7 +66,7 @@ export default function SignUpForm() {
       <AuthFormField
         id="register-email"
         name="email"
-        label="Email"
+        label="Email*"
         type="email"
         autoComplete="email"
         placeholder="you@example.com"
@@ -70,7 +78,7 @@ export default function SignUpForm() {
       <AuthFormField
         id="register-password"
         name="password"
-        label="Password"
+        label="Password*"
         type="password"
         autoComplete="new-password"
         placeholder="At least 8 characters"
@@ -82,7 +90,7 @@ export default function SignUpForm() {
       <AuthFormField
         id="register-password-confirmation"
         name="password_confirmation"
-        label="Confirm password"
+        label="Confirm password*"
         type="password"
         autoComplete="new-password"
         placeholder="Repeat your password"
