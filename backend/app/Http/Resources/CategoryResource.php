@@ -22,7 +22,7 @@ class CategoryResource extends JsonResource
                 'description' => $this->description,
                 'new_text' => $this->new_text,
                 'icon_url' => filled($this->icon_url)
-                    ? Storage::disk('s3')->temporaryUrl($this->icon_url, now()->addDay())
+                    ? Storage::disk('s3')->url($this->icon_url)
                     : null,
                 'images' => $this->when(
                     $this->relationLoaded('images') && $this->images->isNotEmpty(),

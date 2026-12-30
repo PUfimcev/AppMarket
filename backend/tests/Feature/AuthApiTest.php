@@ -94,7 +94,10 @@ class AuthApiTest extends TestCase
 
         $response->assertUnauthorized()
             ->assertJsonPath('success', false)
-            ->assertJsonPath('message', 'Invalid credentials');
+            ->assertJsonPath(
+                'message',
+                'Invalid email or password. If you have not registered yet, create an account first.',
+            );
 
         $this->assertGuest();
     }

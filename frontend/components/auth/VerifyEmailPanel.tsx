@@ -35,7 +35,7 @@ export default function VerifyEmailPanel({ id, hash, expires, signature }: Verif
     try {
       const result = await verifyEmail(id, hash, expires, signature)
       toast.success(result.message)
-      router.push('/')
+      router.replace('/')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
       setLoading(false)
@@ -46,7 +46,7 @@ export default function VerifyEmailPanel({ id, hash, expires, signature }: Verif
     try {
       const result =  await resendVerificationEmail()
       toast.success(result.message)
-      router.push('/')
+      router.replace('/')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
     }

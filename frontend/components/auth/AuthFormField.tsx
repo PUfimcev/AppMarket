@@ -1,12 +1,15 @@
 'use client'
 
 import { useState } from 'react'
-import type { HTMLInputTypeAttribute } from 'react'
+import type { ChangeEvent, HTMLInputTypeAttribute } from 'react'
 import { EyeIcon, EyeSlashIcon } from '@heroicons/react/24/outline'
+
 type AuthFormFieldProps = {
   id: string
   name: string
   label: string
+  value: string
+  onChange: (event: ChangeEvent<HTMLInputElement>) => void
   type?: HTMLInputTypeAttribute
   autoComplete?: string
   placeholder?: string
@@ -17,6 +20,8 @@ export default function AuthFormField({
   id,
   name,
   label,
+  value,
+  onChange,
   type = 'text',
   autoComplete,
   placeholder,
@@ -28,10 +33,7 @@ export default function AuthFormField({
 
   return (
     <div className="flex w-full flex-col gap-1.5 text-left">
-      <label
-        htmlFor={id}
-        className="text-[13px] font-medium text-[#1d1d1f] dark:text-[#f5f5f7]"
-      >
+      <label htmlFor={id} className="text-[13px] font-medium text-[#1d1d1f] dark:text-[#f5f5f7]">
         {label}
       </label>
       <div className="relative">
@@ -41,6 +43,8 @@ export default function AuthFormField({
           type={inputType}
           autoComplete={autoComplete}
           placeholder={placeholder}
+          value={value}
+          onChange={onChange}
           className={`w-full rounded-xl border border-[#d2d2d7] bg-white px-4 py-3 text-[15px] text-[#1d1d1f] outline-none transition placeholder:text-[#86868b] focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/25 dark:border-[#424245] dark:bg-[#1d1d1f] dark:text-[#f5f5f7] dark:placeholder:text-[#98989d] ${isPassword ? 'pr-12' : ''}`}
           aria-invalid={errors?.length ? true : undefined}
           aria-describedby={errors?.length ? `${id}-error` : undefined}

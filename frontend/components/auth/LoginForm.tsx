@@ -1,6 +1,6 @@
 'use client'
 
-import { useActionState } from 'react'
+import { useActionState, useEffect, useState } from 'react'
 import Link from 'next/link'
 import LoginButton from '@/components/auth/LoginButton'
 import AuthFormField from '@/components/auth/AuthFormField'
@@ -8,8 +8,20 @@ import { loginAction, type AuthFormState } from '@/services/actions/actions'
 
 const initialState: AuthFormState | undefined = undefined
 
+const emptyLoginFields = { email: '', password: '' }
+
 export default function LoginForm() {
   const [state, formAction] = useActionState(loginAction, initialState)
+  const [fields, setFields] = useState(emptyLoginFields)
+
+  useEffect(() => {
+    if (state?.values) {
+      setFields((prev) => ({
+        email: state.values?.email ?? prev.email,
+        password: state.values?.password ?? prev.password,
+      }))
+    }
+  }, [state])
 
   return (
     <form action={formAction} className="flex w-full flex-col gap-4">
@@ -29,6 +41,8 @@ export default function LoginForm() {
         type="email"
         autoComplete="email"
         placeholder="you@example.com"
+        value={fields.email}
+        onChange={(e) => setFields((prev) => ({ ...prev, email: e.target.value }))}
         errors={state?.errors?.email}
       />
 
@@ -39,6 +53,8 @@ export default function LoginForm() {
         type="password"
         autoComplete="current-password"
         placeholder="Your password"
+        value={fields.password}
+        onChange={(e) => setFields((prev) => ({ ...prev, password: e.target.value }))}
         errors={state?.errors?.password}
       />
 

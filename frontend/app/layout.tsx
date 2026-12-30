@@ -3,13 +3,14 @@ import './globals.css'
 import Header from '@/components/layout/Header'
 import PageTransition from '@/components/layout/PageTransition'
 import { Toaster } from 'sonner'
+import Notifications from '@/components/layout/Notifications'
 
 const inter = Inter({
   subsets: ['latin', 'cyrillic'],
   variable: '--font-inter',
 })
 
-/** Origin for category icons (presigned R2 URLs). Preconnect shaves TLS setup before first image. */
+/** Origin for category media (public R2 / CDN). Preconnect before first image. */
 const mediaHostname = process.env.NEXT_IMAGE_HOSTNAME?.trim()
 const mediaOrigin = mediaHostname ? `https://${mediaHostname}` : null
 
@@ -26,7 +27,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body className="flex min-h-dvh flex-col bg-background font-sans text-foreground antialiased">
           <Header />
-          <PageTransition>{children}</PageTransition>
+          <Notifications>
+            <PageTransition>{children}</PageTransition>
+          </Notifications>
           <Toaster
             position='top-right'
             richColors

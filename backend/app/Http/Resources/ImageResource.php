@@ -16,9 +16,7 @@ class ImageResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'path' => filled($this->path)
-                ? Storage::disk('s3')->temporaryUrl($this->path, now()->addDay())
-                : null,
+            'path' => filled($this->path) ? Storage::disk('s3')->url($this->path) : null,
         ];
     }
 }

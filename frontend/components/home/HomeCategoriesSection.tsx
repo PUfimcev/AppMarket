@@ -14,8 +14,8 @@ export default async function HomeCategoriesSection() {
 
   return (
     <section className="flex w-full flex-col gap-2 sm:gap-3" aria-label="Categories">
-      {heroes.map((category) => (
-        <CategoryHomeHero key={category.slug} category={category} />
+      {heroes.map((category, index) => (
+        <CategoryHomeHero key={category.slug} category={category} priority={index === 0} />
       ))}
       {tiles.length > 0 ? (
         <ul className="m-0 grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-2 sm:gap-3 sm:auto-rows-fr">

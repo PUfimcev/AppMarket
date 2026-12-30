@@ -8,9 +8,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: process.env.NEXT_IMAGE_HOSTNAME!,
+        hostname: '*.r2.dev',
         pathname: '/**',
-        // Do not set search: '' — that blocks signed URLs (?X-Amz-…)
       },
     ],
   },
