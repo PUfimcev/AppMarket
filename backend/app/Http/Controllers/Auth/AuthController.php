@@ -40,7 +40,10 @@ class AuthController extends Controller
         $isRememberMe = $request->boolean('remember');
 
         if (! Auth::attempt($credentials, $isRememberMe)) {
-            return ApiResponse::error('Invalid credentials', 401);
+            return ApiResponse::error(
+                'Invalid email or password. If you have not registered yet, create an account first.',
+                401,
+            );
         }
 
         $request->session()->regenerate();

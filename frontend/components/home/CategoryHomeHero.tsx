@@ -4,9 +4,10 @@ import type { Category } from '@/services/api/category.service'
 
 type Props = {
   category: Category
+  priority?: boolean
 }
 
-export default function CategoryHomeHero({ category }: Props) {
+export default function CategoryHomeHero({ category, priority = false }: Props) {
   const { slug, name, new_text, description, images, icon_url } = category
   const heroImage = images?.[0]?.path ?? icon_url
   const tagline = description?.trim() || new_text?.trim() || 'Explore the latest collection.'
@@ -15,7 +16,7 @@ export default function CategoryHomeHero({ category }: Props) {
     <article className="relative flex min-h-[min(100vw,640px)] w-full flex-col overflow-hidden bg-[#f5f5f7] sm:min-h-[min(85vw,720px)]">
       <div className="absolute inset-0 z-0" aria-hidden>
         {heroImage ? (
-          <CategoryImage path={heroImage} alt="" size="fill" />
+          <CategoryImage path={heroImage} alt="" size="fill" priority={priority} />
         ) : (
           <div className="absolute inset-0 bg-[#e8e8ed]" />
         )}

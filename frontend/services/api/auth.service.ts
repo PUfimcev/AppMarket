@@ -6,7 +6,7 @@ export type ApiResponse = {
   errors?: Record<string, string[]>
 }
 
-function xsrfTokenFromCookie(): string | null {
+export function xsrfTokenFromCookie(): string | null {
   if (typeof document === 'undefined') {
     return null
   }
@@ -14,8 +14,12 @@ function xsrfTokenFromCookie(): string | null {
   return match ? decodeURIComponent(match[1]) : null
 }
 
+function getOrigin(apiBase: string): string {
+  return apiBase.replace(/\/api\/?$/, '') || ''
+}
+
 export async function ensureSanctumCsrf(apiBase: string): Promise<void> {
-  const origin = apiBase.replace(/\/api\/?$/, '') || ''
+  const origin = getOrigin(apiBase)
 
   await fetch(`${origin}/sanctum/csrf-cookie`, {
     credentials: 'include',
@@ -23,7 +27,7 @@ export async function ensureSanctumCsrf(apiBase: string): Promise<void> {
   })
 }
 
-export async function readApiResponse(response: Response): Promise<ApiResponse> {
+async function readApiResponse(response: Response): Promise<ApiResponse> {
   const body = (await response.json().catch(() => null)) as ApiResponse | null
   const message = body?.message || `Request failed (${response.status})`
 

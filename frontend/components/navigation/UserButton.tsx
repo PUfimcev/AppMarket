@@ -4,7 +4,7 @@ import { UserIcon } from '@heroicons/react/24/outline'
 export default function UserButton() {
   return (
     <Link
-      href="/account"
+      href="/login"
       className="inline-flex h-(--r-globalnav-height) shrink-0 items-center px-3 text-[color:var(--r-globalnav-color)] hover:text-[color:var(--r-globalnav-color-hover)] cursor-pointer"
       aria-label="Account"
       transitionTypes={['nav-forward']}

@@ -4,12 +4,15 @@ type CategoryImageProps = {
   path: string | null | undefined
   alt: string
   size?: 'icon' | 'card' | 'hero' | 'herocard' | 'fill'
+  /** Above-the-fold / LCP — use on the first visible hero only. */
+  priority?: boolean
 }
 
 export default function CategoryImage({
   path,
   alt,
   size = 'icon',
+  priority = false,
 }: CategoryImageProps) {
   if (!path?.startsWith('https://')) {
     return null
@@ -64,8 +67,9 @@ export default function CategoryImage({
         alt={alt}
         fill
         className="object-cover object-center"
-        sizes="(max-width: 639px) 100vw, 50vw"
-        loading="lazy"
+        sizes={priority ? '100vw' : '(max-width: 639px) 100vw, 50vw'}
+        priority={priority}
+        loading={priority ? 'eager' : 'lazy'}
       />
     )
   }
