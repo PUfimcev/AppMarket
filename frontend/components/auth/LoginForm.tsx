@@ -1,17 +1,20 @@
 'use client'
 
-import { useActionState, useEffect, useState } from 'react'
+import { useActionState, useEffect, useLayoutEffect, useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { toast } from 'sonner'
 import LoginButton from '@/components/auth/LoginButton'
 import AuthFormField from '@/components/auth/AuthFormField'
-import { loginAction, type AuthFormState } from '@/services/actions/actions'
+import { loginFormAction, type AuthFormState } from '@/services/auth/auth-form-actions'
 
 const initialState: AuthFormState | undefined = undefined
 
 const emptyLoginFields = { email: '', password: '' }
 
 export default function LoginForm() {
-  const [state, formAction] = useActionState(loginAction, initialState)
+  const router = useRouter()
+  const [state, formAction] = useActionState(loginFormAction, initialState)
   const [fields, setFields] = useState(emptyLoginFields)
 
   useEffect(() => {
@@ -23,9 +26,17 @@ export default function LoginForm() {
     }
   }, [state])
 
+  useLayoutEffect(() => {
+    if (!state?.success) {
+      return
+    }
+    toast.success(state.message ?? 'Login successful')
+    router.replace('/', { transitionTypes: ['nav-forward'] })
+  }, [state, router])
+
   return (
     <form action={formAction} className="flex w-full flex-col gap-4">
-      {state?.message ? (
+      {state?.message && !state.success ? (
         <p
           role="alert"
           className="w-full rounded-xl bg-[#fdecea] px-4 py-3 text-[14px] leading-snug text-[#611a15] sm:text-[15px] dark:bg-[#3d1f1c] dark:text-[#f5c4bf]"

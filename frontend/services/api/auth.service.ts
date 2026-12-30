@@ -1,38 +1,60 @@
 import { resolveApiBase } from '@/services/api/client'
+import type { LoginInput, SignUpInput } from '@/services/auth/auth-schemas'
+import {
+  ApiResponse,
+  ensureSanctumCsrf,
+  parseApiResponse,
+  readApiResponse,
+  xsrfTokenFromCookie,
+} from '@/services/helpers/AuthHelper'
 
-export type ApiResponse = {
-  success: boolean
-  message: string
-  errors?: Record<string, string[]>
-}
+async function statefulJsonPost(
+  path: string,
+  body: Record<string, unknown>,
+): Promise<{ response: Response; body: ApiResponse }> {
+  const apiBase = resolveApiBase()
+  await ensureSanctumCsrf(apiBase)
 
-export function xsrfTokenFromCookie(): string | null {
-  if (typeof document === 'undefined') {
-    return null
+  const headers: HeadersInit = {
+    Accept: 'application/json',
+    'Content-Type': 'application/json',
   }
-  const match = document.cookie.match(/(?:^|;\s*)XSRF-TOKEN=([^;]+)/)
-  return match ? decodeURIComponent(match[1]) : null
-}
+  const xsrf = xsrfTokenFromCookie()
+  if (xsrf) {
+    headers['X-XSRF-TOKEN'] = xsrf
+  }
 
-function getOrigin(apiBase: string): string {
-  return apiBase.replace(/\/api\/?$/, '') || ''
-}
-
-export async function ensureSanctumCsrf(apiBase: string): Promise<void> {
-  const origin = getOrigin(apiBase)
-
-  await fetch(`${origin}/sanctum/csrf-cookie`, {
+  const response = await fetch(`${apiBase}${path}`, {
+    method: 'POST',
     credentials: 'include',
+    headers,
+    body: JSON.stringify(body),
     cache: 'no-store',
   })
+
+  const parsed = await parseApiResponse(response)
+  return { response, body: parsed }
 }
 
-async function readApiResponse(response: Response): Promise<ApiResponse> {
-  const body = (await response.json().catch(() => null)) as ApiResponse | null
-  const message = body?.message || `Request failed (${response.status})`
+export async function loginUser(input: LoginInput): Promise<ApiResponse> {
+  const { response, body } = await statefulJsonPost('/auth/login', {
+    email: input.email,
+    password: input.password,
+    remember: input.remember ?? false,
+  })
 
-  if (!response.ok || !body?.success) {
-    throw new Error(message)
+  if (!response.ok || !body.success) {
+    return body
+  }
+
+  return body
+}
+
+export async function registerUser(input: SignUpInput): Promise<ApiResponse> {
+  const { response, body } = await statefulJsonPost('/auth/register', { ...input })
+
+  if (!response.ok || !body.success) {
+    return body
   }
 
   return body
@@ -54,24 +76,11 @@ export async function verifyEmail(
 
 /** Requires an active Sanctum session (user logged in). */
 export async function resendVerificationEmail(): Promise<ApiResponse> {
-  const apiBase = resolveApiBase()
-  await ensureSanctumCsrf(apiBase)
+  const { response, body } = await statefulJsonPost('/auth/email/resend', {})
 
-  const headers: HeadersInit = {
-    Accept: 'application/json',
-    'Content-Type': 'application/json',
-  }
-  const xsrf = xsrfTokenFromCookie()
-  if (xsrf) {
-    headers['X-XSRF-TOKEN'] = xsrf
+  if (!response.ok || !body.success) {
+    throw new Error(body.message || `Request failed (${response.status})`)
   }
 
-  const response = await fetch(`${apiBase}/auth/email/resend`, {
-    method: 'POST',
-    credentials: 'include',
-    headers,
-    cache: 'no-store',
-  })
-
-  return readApiResponse(response)
+  return body
 }
